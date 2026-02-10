@@ -1,1 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acceso</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fbeff5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login, .romantico {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    .romantico { display: none; }
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff4d6d;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #no { position: absolute; }
+  </style>
+</head>
+<body>
 
+<div class="login" id="login">
+  <h2>Acceso al sistema</h2>
+  <input type="text" placeholder="Usuario">
+  <input type="password" placeholder="Contraseña">
+  <button onclick="entrar()">Acceder</button>
+</div>
+
+<div class="romantico" id="romantico">
+  <h1>💖 Hola 💖</h1>
+  <p>Quiero preguntarte algo muy especial…</p>
+  <h2>¿Quieres ser mi San Valentín?</h2>
+  <button onclick="si()">Sí 💘</button>
+  <button id="no" onmouseover="moverNo()">No 😒</button>
+</div>
+
+<script>
+function entrar() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("romantico").style.display = "block";
+}
+function moverNo() {
+  const no = document.getElementById("no");
+  no.style.left = Math.random() * window.innerWidth + "px";
+  no.style.top = Math.random() * window.innerHeight + "px";
+}
+function si() {
+  alert("Sabía que dirías que sí ❤️");
+}
+</script>
+
+</body>
+</html>
